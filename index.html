@@ -2297,17 +2297,6 @@
         html = `<div class="card-surface bg-white rounded-2xl border border-slate-200 p-6 shadow-xs text-sm text-slate-600">На этой странице нет текстового содержимого в локальной выгрузке.</div>`;
       }
       bodyEl.innerHTML = html;
-      if (pendingLazyGuid) {
-        const targetNodeId = nodeId;
-        loadGuidPageAsync(pendingLazyGuid, page => {
-          if (state.currentNodeId !== targetNodeId) return;
-          if (page) {
-            renderCrawledInto(bodyEl, page, node.title);
-          } else {
-            bodyEl.innerHTML = '<div class="card-surface bg-white rounded-2xl border border-slate-200 p-6 shadow-xs text-sm text-slate-600">Материалы раздела не найдены в локальной выгрузке.</div>';
-          }
-        });
-      }
       enhanceCrawledContent(bodyEl.querySelector('.crawled-page-content'));
       bodyEl.querySelectorAll('.gallery-zoom-btn').forEach(btn => {
         btn.addEventListener('click', () => openPhotoLightbox(btn.dataset.zoomSrc, btn.dataset.zoomCaption));
@@ -2628,6 +2617,17 @@
           </div>`;
       }
       bodyEl.innerHTML = html;
+      if (pendingLazyGuid) {
+        const targetNodeId = nodeId;
+        loadGuidPageAsync(pendingLazyGuid, page => {
+          if (state.currentNodeId !== targetNodeId) return;
+          if (page) {
+            renderCrawledInto(bodyEl, page, node.title);
+          } else {
+            bodyEl.innerHTML = '<div class="card-surface bg-white rounded-2xl border border-slate-200 p-6 shadow-xs text-sm text-slate-600">Материалы раздела не найдены в локальной выгрузке.</div>';
+          }
+        });
+      }
 
       // Wire accordion toggles & report photo uploads
       bodyEl.querySelectorAll('.acc-toggle-btn').forEach(btn => {
